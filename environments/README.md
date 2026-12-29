@@ -8,7 +8,6 @@
 
 ```bash
 python scripts/train_obb.py --config experiments/dior/a_p2.yaml --env local --dry-run
-python scripts/train_obb.py --config experiments/dior/c_dynamic.yaml --env homews --dry-run
 python scripts/train_obb.py --config experiments/dior/a_p2.yaml --env company5090 --dry-run
 ```
 
@@ -24,7 +23,6 @@ python scripts/train_obb.py --config experiments/dior/a_p2.yaml --env company509
 
 ```text
 local.yaml        # 本机 RTX 4060 Laptop，默认 cache=disk
-homews.yaml       # /home/ws Linux 服务器，默认 cache=ram
 autodl.yaml       # AutoDL/Linux 服务器，默认 cache=ram
 company5090.yaml  # 公司 RTX 5090 Linux 服务器，默认 cache=ram
 ```

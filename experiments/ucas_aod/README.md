@@ -7,18 +7,15 @@ UCAS-AOD 曾作为 EI 会议论文的第二个遥感 OBB 候选数据集。本�
 ## 数据集
 
 - 本地目录：`C:/E/datasets/UCAS-AOD-YOLO/`
-- `/home/ws` 目录：`/home/ws/datasets/UCAS-AOD-YOLO/`
 - 类别：`car`、`airplane`
 - 划分：755 train、302 val、453 test
 - 实例：14597 个 OBB
 - `imgsz=640` 时，按本项目 `w*h<1024` 协议统计的小目标约占 71%
 - 本地数据配置：`ultralytics/cfg/datasets/UCAS-AOD.yaml`
-- 服务器数据配置：`ultralytics/cfg/datasets/UCAS-AOD-homews.yaml`
-
-服务器需要保持下面的目录结构：
+数据目录结构：
 
 ```text
-/home/ws/datasets/UCAS-AOD-YOLO/
+UCAS-AOD-YOLO/
   images/
     train/
     val/
@@ -42,21 +39,7 @@ python scripts/train_obb.py --config experiments/ucas_aod/ab_p2_pki_lite.yaml
 
 正式训练前可在命令末尾添加 `--dry-run` 检查配置。
 
-## `/home/ws` 训练
-
-服务器配置按约定固定使用 `device=1`、`batch=-1`、`cache=ram`，不需要额外传 `--env homews`。
-
-```bash
-cd /home/ws/ultralytics
-source .venv/bin/activate
-
-python scripts/train_obb.py --config experiments/ucas_aod/baseline_homews.yaml
-python scripts/train_obb.py --config experiments/ucas_aod/a_p2_homews.yaml
-python scripts/train_obb.py --config experiments/ucas_aod/b_pki_lite_homews.yaml
-python scripts/train_obb.py --config experiments/ucas_aod/ab_p2_pki_lite_homews.yaml
-```
-
-建议按 baseline、A、B、AB 的顺序运行。`args.yaml` 会保留 `batch=-1`，不会记录自动选择后的具体 batch；本轮可由每 epoch 批次数确认四种结构实际采用了不同 batch。严格论文消融建议最终用共同固定 batch 复核。
+历史筛选使用 `device=1`、`batch=-1`、`cache=ram`。`args.yaml` 会保留 `batch=-1`，不会记录自动选择后的具体 batch；本轮可由每 epoch 批次数确认四种结构实际采用了不同 batch。严格论文消融建议最终用共同固定 batch 复核。
 
 ## 评估
 
@@ -86,14 +69,7 @@ python scripts/evaluate_obb.py --model runs/obb/ucas_aod_AB_p2_pki_lite/weights/
 
 ## 固定 batch=32 复核
 
-保留上述 `batch=-1` 原始结果不动，另建四组固定 `batch=32` 的 `/home/ws` 复核实验。除 batch 和独立实验名外，其余设置与原实验保持一致，仍使用 1 号 GPU、RAM cache、`seed=42` 和相同预训练权重。
-
-```bash
-python scripts/train_obb.py --config experiments/ucas_aod/baseline_homews_batch32_verify.yaml
-python scripts/train_obb.py --config experiments/ucas_aod/a_p2_homews_batch32_verify.yaml
-python scripts/train_obb.py --config experiments/ucas_aod/b_pki_lite_homews_batch32_verify.yaml
-python scripts/train_obb.py --config experiments/ucas_aod/ab_p2_pki_lite_homews_batch32_verify.yaml
-```
+保留上述 `batch=-1` 原始结果不动，另建四组固定 `batch=32` 的复核实验。除 batch 和独立实验名外，其余设置与原实验保持一致，仍使用 1 号 GPU、RAM cache、`seed=42` 和相同预训练权重。
 
 对应输出目录为：
 

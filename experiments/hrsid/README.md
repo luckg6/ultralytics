@@ -7,7 +7,6 @@
 - 原始来源：HRSID 官方 JPG 数据与实例 mask 标注。
 - 本地原始目录：`C:/E/datasets/HRSID/HRSID_JPG/`。
 - YOLO-OBB 输出：`C:/E/datasets/HRSID-YOLO/`。
-- 服务器目录：`/home/ws/datasets/HRSID-YOLO/`。
 - OBB 构造：由实例 mask 生成 minimum-area rotated rectangle。
 - 划分：从官方 train 中分出 validation，保留官方 1,962 张 test。
 - train/val/test：`3278/364/1962`。

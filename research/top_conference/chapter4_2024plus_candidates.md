@@ -68,7 +68,6 @@ LSKNet-T C3/C4/C5 output
 - 模块：`ultralytics/nn/modules/remote_obb_blocks.py` 中的 `OrientationAwareCalibration`。
 - 模型：`ultralytics/cfg/models/11/remote_obb/yolo11n-obb-lsknet-t-oac.yaml`。
 - 本地配置：`experiments/chapter4/lsknet_t_oac_dior_official.yaml`。
-- `/home/ws` 配置：`experiments/chapter4/lsknet_t_oac_dior_official_homews.yaml`，固定 `batch=16`、`device=1`、`cache=ram`。
 - 初始化报告：`experiments/chapter4/lsknet_t_oac_init_report.md`。
 - 初始化核验：LSKNet-T DOTA backbone 478/478，YOLO11n-OBB compatible neck/head 304/355，Params 5.849M，GFLOPs 19.1。
 - 单种子评估记录：`experiments/chapter4/eval_lsknet_t_oac_dior_official_test_2026-07-29.md`。
@@ -118,7 +117,6 @@ Upsample(high-level feature) + lateral low-level feature
 - 模块：`ultralytics/nn/modules/remote_obb_blocks.py` 中的 `FreqDetailFusion`。
 - 模型：`ultralytics/cfg/models/11/remote_obb/yolo11n-obb-lsknet-t-fdf.yaml`。
 - 本地配置：`experiments/chapter4/lsknet_t_fdf_dior_official.yaml`。
-- `/home/ws` 配置：`experiments/chapter4/lsknet_t_fdf_dior_official_homews.yaml`，固定 `batch=16`、`device=1`、`cache=ram`。
 - 初始化报告：`experiments/chapter4/lsknet_t_fdf_init_report.md`。
 - 单种子评估记录：`experiments/chapter4/eval_lsknet_t_fdf_dior_official_test_2026-07-29.md`。
 
@@ -148,7 +146,6 @@ LSKNet-T C3/C4/C5 output
 - 单 C 模型：`ultralytics/cfg/models/11/remote_obb/yolo11n-obb-lsknet-t-fdconv.yaml`。
 - C+D 模型：`ultralytics/cfg/models/11/remote_obb/yolo11n-obb-lsknet-t-fdconv-fdf.yaml`。
 - 本地配置：`experiments/chapter4/lsknet_t_fdconv_dior_official.yaml`、`experiments/chapter4/lsknet_t_fdconv_fdf_dior_official.yaml`。
-- `/home/ws` 配置：`experiments/chapter4/lsknet_t_fdconv_dior_official_homews.yaml`、`experiments/chapter4/lsknet_t_fdconv_fdf_dior_official_homews.yaml`，固定 `batch=16`、`device=1`、`cache=ram`。
 - 初始化报告：`experiments/chapter4/lsknet_t_fdconv_init_report.md`、`experiments/chapter4/lsknet_t_fdconv_fdf_init_report.md`。
 
 优点：
@@ -206,9 +203,8 @@ LSKNet-T C3/C4/C5 output
 - 单 C 模型：`ultralytics/cfg/models/11/remote_obb/yolo11n-obb-lsknet-t-sgc.yaml`。
 - C+D 模型：`ultralytics/cfg/models/11/remote_obb/yolo11n-obb-lsknet-t-sgc-fdf.yaml`。
 - 本地配置：`experiments/chapter4/lsknet_t_sgc_dior_official.yaml`、`experiments/chapter4/lsknet_t_sgc_fdf_dior_official.yaml`。
-- `/home/ws` 配置：`experiments/chapter4/lsknet_t_sgc_dior_official_homews.yaml`、`experiments/chapter4/lsknet_t_sgc_fdf_dior_official_homews.yaml`，固定 `batch=16`、`device=1`、`cache=ram`。
 - 初始化报告：`experiments/chapter4/lsknet_t_sgc_init_report.md`、`experiments/chapter4/lsknet_t_sgc_fdf_init_report.md`。
-- 批量评估清单：`experiments/chapter4/eval_sgc_screen_homews.yaml`。
+- 批量评估清单：`experiments/chapter4/eval_sgc_screen.yaml`。
 
 ## 低优先级：CANConv
 

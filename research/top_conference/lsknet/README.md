@@ -45,7 +45,6 @@ LSKNet-T backbone 替换和必要通道适配只作为第四章基础架构选�
 - 初始化脚本：`scripts/prepare_lsknet_yolo_init.py`。
 - 初始化报告：`experiments/chapter4/lsknet_t_baseline_init_report.md`。
 - 本地训练配置：`experiments/chapter4/lsknet_t_baseline_dior_official.yaml`。
-- `/home/ws` 训练配置：`experiments/chapter4/lsknet_t_baseline_dior_official_homews.yaml`。
 
 当前 baseline 结构为：
 
@@ -104,13 +103,6 @@ LSKNet-T Backbone
 ```bash
 python scripts/prepare_lsknet_yolo_init.py --model ultralytics/cfg/models/11/remote_obb/yolo11n-obb-lsknet-t-baseline.yaml
 python scripts/train_obb.py --config experiments/chapter4/lsknet_t_baseline_dior_official.yaml
-```
-
-`/home/ws` 服务器：
-
-```bash
-python scripts/prepare_lsknet_yolo_init.py --model ultralytics/cfg/models/11/remote_obb/yolo11n-obb-lsknet-t-baseline.yaml
-python scripts/train_obb.py --config experiments/chapter4/lsknet_t_baseline_dior_official_homews.yaml
 ```
 
 ## C/D 约束与当前状态

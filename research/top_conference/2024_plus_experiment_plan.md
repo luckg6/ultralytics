@@ -20,7 +20,6 @@
 
 - 实验名：`dior_AB_p2_pki_lite`
 - 配置：`experiments/dior/ab_p2_pki_lite.yaml`
-- 服务器配置：`experiments/dior/ab_p2_pki_lite_homews.yaml`，使用 `/home/ws` 数据路径和 `batch=-1`
 - 模型：`ultralytics/cfg/models/11/remote_obb/yolo11n-obb-ab-p2-pki-lite.yaml`
 - 动机：A-P2 提供高分辨率小目标检测分支，B-PKI-Lite 提供 neck 多核上下文融合，两者改动位置清楚分离，适合作为第一组融合实验。
 - 当前状态：已完成训练和评估，是当前 DIOR-R test 最佳结果。相对 A-P2，全尺度 mAP50-95 继续提升 +0.0208，小目标 mAP50-95 继续提升 +0.0073。
@@ -29,7 +28,6 @@
 
 - 实验名：`dior_ABC_p2_pki_geo_plus`
 - 配置：`experiments/dior/abc_p2_pki_geo_plus.yaml`
-- 服务器配置：`experiments/dior/abc_p2_pki_geo_plus_homews.yaml`，使用 `/home/ws` 数据路径、`batch=-1` 和 `cache=ram`
 - 模型：`ultralytics/cfg/models/11/remote_obb/yolo11n-obb-abc-p2-pki-geo-plus.yaml`
 - 权重：`weights/experiments/dior/abc_p2_pki_geo_plus/best.pt`
 - 动机：验证 A 的 P2 小目标检测分支、B-PKI-Lite 的 neck 多核上下文融合和 C-Dynamic-Plus 的 head 方向几何适应能否继续正向叠加。
@@ -47,7 +45,6 @@
 
 - 实验名：`dior_C_dynamic_plus`
 - 配置：`experiments/dior/c_dynamic_plus.yaml`
-- 服务器配置：`experiments/dior/c_dynamic_plus_homews.yaml`，使用 `/home/ws` 数据路径和 `batch=-1`
 - 模型：`ultralytics/cfg/models/11/remote_obb/yolo11n-obb-c-dynamic-plus.yaml`
 - 模块：`C3k2GeoPlus`
 - 动机：原 C-Dynamic 参数只增加 +0.73%，单点提升较弱；C-Dynamic-Plus 在同一 OBB head 位置使用更强方向几何调制，争取让 C 单点更有说服力。
@@ -57,7 +54,6 @@
 
 - 实验名建议：`dior_B_pki_lite`
 - 配置建议：`experiments/dior/b_pki_lite.yaml`
-- 服务器配置：`experiments/dior/b_pki_lite_homews.yaml`，使用 `/home/ws` 数据路径和 `batch=-1`
 - 模型建议：`ultralytics/cfg/models/11/remote_obb/yolo11n-obb-b-pki-lite.yaml`
 - 模块建议：`C3k2PKI`
 - 参考目录：`research/top_conference/pkinet_2024/`
@@ -81,27 +77,25 @@
 
 - 实验名：`dior_C_gra_lite`
 - 配置：`experiments/dior/c_gra_lite.yaml`
-- 服务器配置：`experiments/dior/c_gra_lite_homews.yaml`，使用 `/home/ws` 数据路径、`batch=-1` 和 `cache=ram`
 - 模型：`ultralytics/cfg/models/11/remote_obb/yolo11n-obb-c-gra-lite.yaml`
 - 模块：`C3k2GRA`
 - 参考目录：`research/top_conference/gra_2024/`
 - 动机：GRA 是 ECCV 2024 oriented object detection 工作，方向动机比当前 C-Dynamic 更强。
 - 第一版落点：用水平、垂直、主对角和反对角四个方向掩码 depthwise 分支近似 group-wise rotating，再用输入自适应 routing 和 group/spatial attention 做融合；不引入自定义 CUDA。
-- 检查状态：本地和 `/home/ws` dry-run 通过，模型构建和 dummy forward 正常；从 `weights/pretrained/yolo11n-obb.pt` 可迁移 490/679 项权重；构建检查参数量为 2,751,259。
+- 检查状态：本地和旧服务器 dry-run 通过，模型构建和 dummy forward 正常；从 `weights/pretrained/yolo11n-obb.pt` 可迁移 490/679 项权重；构建检查参数量为 2,751,259。
 - 当前状态：已完成训练和 test 评估。全尺度 mAP50-95 为 0.6861，小目标 mAP50-95 为 0.3522；相对 baseline 小目标 mAP50-95 提升 +0.0052，但相对 C-Dynamic-Plus 下降 -0.0019。
-- 后续组合：`experiments/dior/abc_p2_pki_gra_lite.yaml` 和 `experiments/dior/abc_p2_pki_gra_lite_homews.yaml` 已 ready，构建检查参数量为 2,885,382，从预训练权重可迁移 297/905 项。
+- 后续组合：`experiments/dior/abc_p2_pki_gra_lite.yaml` 已 ready，构建检查参数量为 2,885,382，从预训练权重可迁移 297/905 项。
 - 结论：不建议优先训练 ABC-GRA-Lite，继续改 C 时应换方向而不是加重 GRA。
 
 ## 已完成：C-Chol-Lite 作为 OBB 几何辅助 head
 
 - 实验名：`dior_C_chol_lite`
 - 配置：`experiments/dior/c_chol_lite.yaml`
-- 服务器配置：`experiments/dior/c_chol_lite_homews.yaml`，使用 `/home/ws` 数据路径、`batch=-1` 和 `cache=ram`
 - 模型：`ultralytics/cfg/models/11/remote_obb/yolo11n-obb-c-chol-lite.yaml`
-- 后续组合：`experiments/dior/abc_p2_pki_chol_lite.yaml` 和 `experiments/dior/abc_p2_pki_chol_lite_homews.yaml`
+- 后续组合：`experiments/dior/abc_p2_pki_chol_lite.yaml`
 - 参考目录：`research/top_conference/gaucho_2025/`
 - 动机：GauCho 启发 OBB 几何表征方向，但本仓库 YOLO11-OBB 已经有 ProbIoU、Gaussian covariance 相似度和周期角度 loss，所以不能再做普通 Gaussian loss。C-Chol-Lite 改为训练时额外预测 Cholesky/SPD 协方差参数，推理时仍使用原 YOLO11 OBB decode/NMS。
-- 检查状态：本地和 `/home/ws` dry-run 通过；C-Chol-Lite 从预训练权重可迁移 490/583 项，构建检查参数量为 2,767,516；ABC-Chol-Lite 从预训练权重可迁移 297/777 项，构建检查参数量为 2,897,906；训练态 5 项 loss 和 eval 态无 `chol` 输出均正常。
+- 检查状态：本地和旧服务器 dry-run 通过；C-Chol-Lite 从预训练权重可迁移 490/583 项，构建检查参数量为 2,767,516；ABC-Chol-Lite 从预训练权重可迁移 297/777 项，构建检查参数量为 2,897,906；训练态 5 项 loss 和 eval 态无 `chol` 输出均正常。
 - 当前状态：已完成训练和 test 评估。全尺度 mAP50-95 为 0.6902，小目标 mAP50-95 为 0.3589；相对 baseline 分别提升 +0.0028 和 +0.0119；相对 C-Dynamic-Plus 分别提升 +0.0006 和 +0.0048。
 - ABC 组合结果：A+B-PKI-Lite+C-Chol-Lite 已完成训练和 test 评估。全尺度 mAP50-95 为 0.7190，小目标 mAP50-95 为 0.4209；相对 baseline 分别提升 +0.0316 和 +0.0739；相对 A+B-PKI-Lite 分别下降 -0.0008 和 -0.0079；相对 A+B-PKI-Lite+C-Plus 全尺度 mAP50-95 提升 +0.0041，但小目标 mAP50-95 下降 -0.0033。
 - 结论：C-Chol-Lite 是该轮筛选最佳 C 单点，但叠加到 A+B 后没有超过 A+B-PKI-Lite；该结果只作历史探索记录。
@@ -116,13 +110,12 @@
 
 - 实验名：`dior_ABC_p2_pki_set_hbs`
 - 本地配置：`experiments/dior/abc_p2_pki_set_hbs.yaml`，`batch=4`、`cache=disk`
-- `/home/ws` 配置：`experiments/dior/abc_p2_pki_set_hbs_homews.yaml`，`batch=-1`、`cache=ram`
-- 单独 C 配置：`experiments/dior/c_set_hbs.yaml` 和 `experiments/dior/c_set_hbs_homews.yaml`，供正式消融表使用
+- 单独 C 配置：`experiments/dior/c_set_hbs.yaml`，供正式消融表使用
 - 模型：`ultralytics/cfg/models/11/remote_obb/yolo11n-obb-abc-p2-pki-set-hbs.yaml`
 - 参考目录：`research/top_conference/set_2025/`
 - 设计边界：A 仍是 P2 检测尺度，B 仍是 top-down neck 的 PKI 融合，C 只做训练时 head 辅助监督，不修改 neck、OBB decode、NMS 或评估协议。
 - 轻量性：DIOR `nc=20` 构建参数求和 2,797,774，HBS 比 AB 增加 49,368；整体相对 baseline 构建参数约 +4.97%，推理路径和 AB 相同。
-- 检查状态：本地和 `/home/ws` dry-run 通过；从官方预训练权重迁移 297/793 项；训练态 `set_loss`、反向梯度、eval 输出均正常。
+- 检查状态：本地和旧服务器 dry-run 通过；从官方预训练权重迁移 297/793 项；训练态 `set_loss`、反向梯度、eval 输出均正常。
 - 预期：SET 在 DOTA-v2.0、AI-TOD、VisDrone 和 COCO 上同时改善总体与小目标指标，HBS 单项是论文消融中最主要的收益来源，因此比继续加重方向注意力更有机会与 AB 正向互补；最终是否超过 AB 必须以本次 DIOR-R test 为准。
 
 ## 当前建议路线

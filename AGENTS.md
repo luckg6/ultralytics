@@ -84,8 +84,8 @@
 
 ## 服务器约定
 
-- `/home/ws` 是长期服务器根目录，数据集放 `/home/ws/datasets/<dataset-name>/`。
-- 第四章新增 `/home/ws` 实验统一使用 `device=1`、`batch=16`、`cache=ram`；历史配置中的 `batch=-1` 只用于还原当时实验。
+- 新服务器确定后，按实际数据目录、可见 GPU 编号和内存配置新增环境与训练 YAML。
+- 第四章 DIOR-R 历史筛选使用 `batch=16`、`cache=ram`、`imgsz=640`、100 epochs。复用旧基线时核对训练协议，历史 `batch=-1` 仅用于还原当时实验。
 - 复现当前论文已定稿实验时，按论文协议固定：DIOR-R `batch=32, cache=RAM`；HRSID `batch=8, cache=disk`。
 - AutoDL 一次性多卡续训记录只用于历史追踪，不作为未来默认服务器配置。
 

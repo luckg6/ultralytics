@@ -8,7 +8,6 @@
 - 解压目录：`C:/E/datasets/HRSC2016/HRSC2016/`。
 - YOLO-OBB 数据：`C:/E/datasets/HRSC2016-YOLO/`。
 - 转换脚本：`scripts/convert_hrsc2016_to_yolo_obb.py`。
-- 服务器数据目录：`/home/ws/datasets/HRSC2016-YOLO/`。
 
 发布包为两层 ZIP，内层包含 `HRSC2016.part01.rar` 至 `part05.rar`。五个 RAR 是同一连续分卷，从 `part01.rar` 解压即可自动合并。原始 `FullDataSet` 有 1680 张图，其中额外 610 张未进入检测划分；本项目只采用发布包 `ImageSets` 中互不重叠的 436 train、181 val、453 test，共 1070 张图。
 
@@ -47,17 +46,6 @@ python scripts/train_obb.py --config experiments/hrsc2016/ab_p2_pki_lite.yaml
 | A+B-PKI-Lite | 0.9530 | 0.7900 | 0.3498 | 0.2805 |
 
 AB 相对 baseline 变化为 `-0.0054/-0.0389/-0.0167/-0.0047`。HRSC2016 全尺度精度接近饱和，且 test 只有 61 个小目标，不适合作为当前 A+B 主方法的第二数据集。详细记录见 `weights/experiments/hrsc2016/eval_hrsc2016_test_2026-07-19.md`。
-
-## `/home/ws` 训练
-
-服务器配置统一使用 `batch=32`、`device=1`、`cache=ram`：
-
-```bash
-python scripts/train_obb.py --config experiments/hrsc2016/baseline_homews_batch32.yaml
-python scripts/train_obb.py --config experiments/hrsc2016/a_p2_homews_batch32.yaml
-python scripts/train_obb.py --config experiments/hrsc2016/b_pki_lite_homews_batch32.yaml
-python scripts/train_obb.py --config experiments/hrsc2016/ab_p2_pki_lite_homews_batch32.yaml
-```
 
 ## 评估
 

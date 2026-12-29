@@ -24,6 +24,5 @@
 - Loss：`ultralytics/utils/loss.py` 中的 SET-HBS 辅助路径
 - 模型：`ultralytics/cfg/models/11/remote_obb/yolo11n-obb-abc-p2-pki-set-hbs.yaml`
 - 单独 C 模型：`ultralytics/cfg/models/11/remote_obb/yolo11n-obb-c-set-hbs.yaml`
-- 单独 C 配置：`experiments/dior/c_set_hbs.yaml`、`experiments/dior/c_set_hbs_homews.yaml`
+- 单独 C 配置：`experiments/dior/c_set_hbs.yaml`
 - 本地配置：`experiments/dior/abc_p2_pki_set_hbs.yaml`
-- `/home/ws` 配置：`experiments/dior/abc_p2_pki_set_hbs_homews.yaml`

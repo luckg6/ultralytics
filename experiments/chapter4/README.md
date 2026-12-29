@@ -1,6 +1,6 @@
 # 第四章实验入口
 
-更新日期：2026-08-12
+更新日期：2026-12-29
 
 第四章与第三章是并列互补路线，不定位为解决第三章计算量上升，也不要求与第三章 A+B 做同容量下的绝对排名。第四章首先完成自身受控消融：
 
@@ -26,14 +26,16 @@ LSKNet-T Backbone
 
 | 环境 | 数据 | batch | device | cache | epochs |
 |---|---|---:|---:|---|---:|
-| 本地筛选 | `DIOR-official.yaml` | 4 | 0 | disk | 100 |
-| `/home/ws` 第四章 | `DIOR-official-homews.yaml` | 16 | 1 | RAM | 100 |
+| 本地配置 | `DIOR-official.yaml` | 4 | 0 | disk | 100 |
+| 历史服务器筛选 | DIOR-R official | 16 | 1 | RAM | 100 |
 
-初始化与 baseline 入口：
+历史筛选配置可从 Git 提交 `5011c0f86` 查阅。新服务器确定后再配置路径和设备。
+
+本地初始化与 baseline 入口：
 
 ```bash
 python scripts/prepare_lsknet_yolo_init.py --model ultralytics/cfg/models/11/remote_obb/yolo11n-obb-lsknet-t-baseline.yaml
-python scripts/train_obb.py --config experiments/chapter4/lsknet_t_baseline_dior_official_homews.yaml
+python scripts/train_obb.py --config experiments/chapter4/lsknet_t_baseline_dior_official.yaml
 ```
 
 ## Baseline 结果
@@ -88,21 +90,20 @@ FDConv-Lite 是第二轮 C 候选，FDF 继续作为 D 候选参与组合。seed
 
 结论：FDConv-Lite 单独能提升小目标指标，但全尺度指标略降；FDConv-Lite+FDF 在四项指标上均低于单 FDF，也低于单 FDConv-Lite。因此该方向保留为筛选记录，不继续扩展三 seed。
 
-复核训练命令：
+本地训练命令：
 
 ```bash
-cd /home/ws/ultralytics && source .venv/bin/activate && \
-python scripts/train_obb.py --config experiments/chapter4/lsknet_t_fdconv_dior_official_homews.yaml && \
-python scripts/train_obb.py --config experiments/chapter4/lsknet_t_fdconv_fdf_dior_official_homews.yaml
+python scripts/train_obb.py --config experiments/chapter4/lsknet_t_fdconv_dior_official.yaml && \
+python scripts/train_obb.py --config experiments/chapter4/lsknet_t_fdconv_fdf_dior_official.yaml
 ```
 
-训练后持久化评估：
+本地评估输出写入 `runs/obb/experiment_suite_eval/`。清单优先使用归档权重，其余模型从训练目录读取。
 
 ```bash
-python scripts/evaluate_experiment_suite.py --suite experiments/chapter4/eval_fdconv_screen_homews.yaml
+python scripts/evaluate_experiment_suite.py --suite experiments/chapter4/eval_fdconv_screen.yaml
 ```
 
-评估清单会同时记录 Baseline、FDF、FDConv-Lite 和 FDConv-Lite+FDF。以后新增 C/D 候选时，优先复制并修改 `eval_fdconv_screen_homews.yaml`，不要再新增写死组合名称的专用评估脚本。
+评估清单会同时记录 Baseline、FDF、FDConv-Lite 和 FDConv-Lite+FDF。以后新增 C/D 候选时，优先复制并修改 `eval_fdconv_screen.yaml`，不要再新增写死组合名称的专用评估脚本。
 
 下一轮 C/D 候选仍先跑 DIOR-R seed 42 筛选。只有单模块和组合达到预期趋势后，才补齐三个 seed、第二数据集及正式四组消融配置。
 
@@ -136,18 +137,17 @@ seed 42 筛选结果：
 
 结论：SGC 是目前最强的单 C 候选，四项指标均超过 baseline 和单 FDF；但直接 `SGC+FDF` 组合四项均低于两个单模块，说明当前条带几何校准和 FDF top-down 频率门控存在负交互。保留 SGC，暂不扩展这版直接组合到三 seed。
 
-复核训练命令：
+本地训练命令：
 
 ```bash
-cd /home/ws/ultralytics && source .venv/bin/activate && \
-python scripts/train_obb.py --config experiments/chapter4/lsknet_t_sgc_dior_official_homews.yaml && \
-python scripts/train_obb.py --config experiments/chapter4/lsknet_t_sgc_fdf_dior_official_homews.yaml
+python scripts/train_obb.py --config experiments/chapter4/lsknet_t_sgc_dior_official.yaml && \
+python scripts/train_obb.py --config experiments/chapter4/lsknet_t_sgc_fdf_dior_official.yaml
 ```
 
-训练后持久化评估：
+本地评估输出写入 `runs/obb/experiment_suite_eval/`。清单优先使用归档权重，其余模型从训练目录读取。
 
 ```bash
-python scripts/evaluate_experiment_suite.py --suite experiments/chapter4/eval_sgc_screen_homews.yaml
+python scripts/evaluate_experiment_suite.py --suite experiments/chapter4/eval_sgc_screen.yaml
 ```
 
 下一步优先围绕 SGC 设计新的 D 或更温和的 SGC+D 组合方式，而不是继续运行当前 `SGC+FDF` 三 seed。
@@ -172,10 +172,10 @@ seed 42 筛选结果：
 
 结论：FDR-Lite 单 D 仅在 All mAP50 上略高于 SGC，但 All mAP50:95 与小目标指标低于 SGC；`SGC+FDR-Lite` 组合也没有超过 SGC 单模块。因此该路线保留为筛选记录，不继续扩展三 seed。
 
-复核评估命令：
+本地归档已有基线、FDR-Lite 和 SGC+FDR-Lite 权重。单独 SGC 需要在训练目录中提供 `best.pt`，或用 `--skip-missing` 仅评估已有权重。
 
 ```bash
-python scripts/evaluate_experiment_suite.py --suite experiments/chapter4/eval_sgc_fdr_lite_screen_homews.yaml
+python scripts/evaluate_experiment_suite.py --suite experiments/chapter4/eval_sgc_fdr_lite_screen.yaml
 ```
 
 ## 设计与报告边界
@@ -186,4 +186,4 @@ python scripts/evaluate_experiment_suite.py --suite experiments/chapter4/eval_sg
 - 小目标口径为 `wh < 1024 px^2`，属于项目诊断指标，不等同于 COCO `AP_S`。
 - 跨章节比较只说明“轻量小目标增强”和“容量更高的精度优先路线”的权衡，不写成公平绝对排名。
 
-服务器完整命令索引见 `dior_official_multiseed_homews_commands.md`，候选来源与迁移依据见 `../../research/top_conference/chapter4_2024plus_candidates.md`。
+候选来源与迁移依据见 `../../research/top_conference/chapter4_2024plus_candidates.md`。

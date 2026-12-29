@@ -35,8 +35,8 @@ experiments/<chapter>/<eval_suite>.yaml
 然后运行：
 
 ```bash
-python scripts/evaluate_experiment_suite.py --suite experiments/chapter4/eval_fdconv_screen_homews.yaml
+python scripts/evaluate_experiment_suite.py --suite experiments/chapter4/eval_fdconv_screen.yaml
 ```
 
 脚本会优先使用清单中显式列出的权重路径，并自动从训练配置的 `name` 推导
-`runs/obb/<name>/weights/best.pt`，最后持久化生成同名 `.csv` 和 `.md`。
+`runs/obb/<name>/weights/best.pt`，最后按清单的 `out` 路径生成同名 `.csv` 和 `.md`。第四章的本地清单默认写入 `runs/obb/experiment_suite_eval/`。

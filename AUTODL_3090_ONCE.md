@@ -1,6 +1,6 @@
 # AutoDL 双 3090 一次性续训说明
 
-这份说明只服务本次 `dior_ABC_p2_pki_chol_lite` 续训。长期服务器仍优先使用 `/home/ws` 配置。
+这份说明只服务本次 `dior_ABC_p2_pki_chol_lite` 续训。
 
 ## 机器建议
 

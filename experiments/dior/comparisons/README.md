@@ -57,16 +57,6 @@ conda run -n yololuck python scripts/train_obb.py --config experiments/dior/comp
 conda run -n yololuck python scripts/train_obb.py --config experiments/dior/comparisons/yolo26n_obb.yaml
 ```
 
-`/home/ws` 服务器（1 号 GPU、自动 batch、内存缓存）：
-
-```bash
-# .pt 不进入 Git；首次运行先下载两份官方 OBB 权重
-python -c "from ultralytics import YOLO; YOLO('weights/pretrained/yolov8n-obb.pt'); YOLO('weights/pretrained/yolo26n-obb.pt')"
-
-python scripts/train_obb.py --config experiments/dior/comparisons/yolov8n_obb_homews.yaml
-python scripts/train_obb.py --config experiments/dior/comparisons/yolo26n_obb_homews.yaml
-```
-
 ## 统一评估
 
 训练完成后分别执行：

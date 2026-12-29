@@ -6,22 +6,15 @@
 
 为保持与 DIOR-R 完全相同的模型结构，同时不重跑已经完成的 DIOR-R 实验，VEDAI 新增一组统一 `imgsz=512` 的四行复核。四组分别使用原版 baseline、A-P2、B-PKI-Lite 和 A+B-PKI-Lite YAML；它们都从 `weights/pretrained/yolo11n-obb.pt` 独立起训，除模型结构外训练设置完全一致。已有 `imgsz=640` 结果和探索版 A-Plus/AB-Plus 全部保留，不覆盖。
 
-`/home/ws` 服务器训练统一使用 `batch=32`、`device=1`、`cache=ram`：
-
-```bash
-python scripts/train_obb.py --config experiments/vedai/baseline_homews_batch32_img512.yaml
-python scripts/train_obb.py --config experiments/vedai/a_p2_homews_batch32_img512.yaml
-python scripts/train_obb.py --config experiments/vedai/b_pki_lite_homews_batch32_img512.yaml
-python scripts/train_obb.py --config experiments/vedai/ab_p2_pki_lite_homews_batch32_img512.yaml
-```
+历史训练统一使用 `batch=32`、`device=1`、`cache=ram`。
 
 训练完成后统一评估 fold10 test：
 
 ```bash
-python scripts/evaluate_obb.py --model runs/obb/vedai_f10_512_baseline_yolo11n_obb/weights/best.pt --data VEDAI-1024-homews.yaml --split test --mode both --imgsz 512
-python scripts/evaluate_obb.py --model runs/obb/vedai_f10_512_A_p2/weights/best.pt --data VEDAI-1024-homews.yaml --split test --mode both --imgsz 512
-python scripts/evaluate_obb.py --model runs/obb/vedai_f10_512_B_pki_lite/weights/best.pt --data VEDAI-1024-homews.yaml --split test --mode both --imgsz 512
-python scripts/evaluate_obb.py --model runs/obb/vedai_f10_512_AB_p2_pki_lite/weights/best.pt --data VEDAI-1024-homews.yaml --split test --mode both --imgsz 512
+python scripts/evaluate_obb.py --model runs/obb/vedai_f10_512_baseline_yolo11n_obb/weights/best.pt --data VEDAI-1024.yaml --split test --mode both --imgsz 512
+python scripts/evaluate_obb.py --model runs/obb/vedai_f10_512_A_p2/weights/best.pt --data VEDAI-1024.yaml --split test --mode both --imgsz 512
+python scripts/evaluate_obb.py --model runs/obb/vedai_f10_512_B_pki_lite/weights/best.pt --data VEDAI-1024.yaml --split test --mode both --imgsz 512
+python scripts/evaluate_obb.py --model runs/obb/vedai_f10_512_AB_p2_pki_lite/weights/best.pt --data VEDAI-1024.yaml --split test --mode both --imgsz 512
 ```
 
 本地备用配置为 `baseline_img512.yaml`、`a_p2_img512.yaml`、`b_pki_lite_img512.yaml` 和 `ab_p2_pki_lite_img512.yaml`，统一 `batch=4`、`device=0`、`cache=disk`。该复核是公平的输入尺度假设验证，不预设 A 或 AB 必然提升；论文只按最终实测结果报告。小目标评估仍按模型输入空间 `w*h<1024` 判定，因此 512 四组之间可以公平横向比较，但不要把其小目标数量口径与 640 实验直接混合比较。
@@ -55,8 +48,6 @@ python scripts/convert_vedai_to_yolo_obb.py
 
 本地数据配置：`ultralytics/cfg/datasets/VEDAI-1024.yaml`。
 
-`/home/ws` 数据配置：`ultralytics/cfg/datasets/VEDAI-1024-homews.yaml`，服务器数据目录为 `/home/ws/datasets/VEDAI-1024-YOLO/`。
-
 ## 数据统计
 
 | split | 官方 fold | 图像 | OBB | `imgsz=640` 小目标 |
@@ -79,27 +70,18 @@ VEDAI 服务于 DIOR-R + VEDAI 两数据集的 baseline/A/B/AB 主消融。主�
 
 当前 `experiments/vedai/*.yaml` 已检查，所有现有配置的 `pretrained` 均为 `weights/pretrained/yolo11n-obb.pt`，不存在从 A/B `best.pt` 续训的配置。
 
-## `/home/ws` 固定 batch=32 筛选
+## 固定 batch=32 筛选
 
-四组严格使用相同 `batch=32`、`seed=42`、1 号 GPU 和 RAM cache：
-
-```bash
-python scripts/train_obb.py --config experiments/vedai/baseline_homews_batch32.yaml
-python scripts/train_obb.py --config experiments/vedai/a_p2_homews_batch32.yaml
-python scripts/train_obb.py --config experiments/vedai/b_pki_lite_homews_batch32.yaml
-python scripts/train_obb.py --config experiments/vedai/ab_p2_pki_lite_homews_batch32.yaml
-```
+四组严格使用相同 `batch=32`、`seed=42`、1 号 GPU 和 RAM cache。
 
 训练后统一评估 fold10 test：
 
 ```bash
-python scripts/evaluate_obb.py --model runs/obb/vedai_f10_baseline_yolo11n_obb/weights/best.pt --data VEDAI-1024-homews.yaml --split test --mode both
-python scripts/evaluate_obb.py --model runs/obb/vedai_f10_A_p2/weights/best.pt --data VEDAI-1024-homews.yaml --split test --mode both
-python scripts/evaluate_obb.py --model runs/obb/vedai_f10_B_pki_lite/weights/best.pt --data VEDAI-1024-homews.yaml --split test --mode both
-python scripts/evaluate_obb.py --model runs/obb/vedai_f10_AB_p2_pki_lite/weights/best.pt --data VEDAI-1024-homews.yaml --split test --mode both
+python scripts/evaluate_obb.py --model runs/obb/vedai_f10_baseline_yolo11n_obb/weights/best.pt --data VEDAI-1024.yaml --split test --mode both
+python scripts/evaluate_obb.py --model runs/obb/vedai_f10_A_p2/weights/best.pt --data VEDAI-1024.yaml --split test --mode both
+python scripts/evaluate_obb.py --model runs/obb/vedai_f10_B_pki_lite/weights/best.pt --data VEDAI-1024.yaml --split test --mode both
+python scripts/evaluate_obb.py --model runs/obb/vedai_f10_AB_p2_pki_lite/weights/best.pt --data VEDAI-1024.yaml --split test --mode both
 ```
-
-若把权重拷回本机评估，将命令中的 `VEDAI-1024-homews.yaml` 换成 `VEDAI-1024.yaml`。
 
 ## fold10 筛选结果
 
@@ -140,19 +122,13 @@ A-P2-Plus 相对 baseline 增加 140,663 参数（约 `+5.28%`），相对旧 A 
 python scripts/train_obb.py --config experiments/vedai/a_p2_plus.yaml
 ```
 
-`/home/ws` 固定 `batch=32`、1 号 GPU 训练：
-
-```bash
-python scripts/train_obb.py --config experiments/vedai/a_p2_plus_homews_batch32.yaml
-```
-
 训练完后评估：
 
 ```bash
-python scripts/evaluate_obb.py --model runs/obb/vedai_f10_A_p2_plus/weights/best.pt --data VEDAI-1024-homews.yaml --split test --mode both
+python scripts/evaluate_obb.py --model runs/obb/vedai_f10_A_p2_plus/weights/best.pt --data VEDAI-1024.yaml --split test --mode both
 ```
 
-A-P2-Plus 已使用上述 `/home/ws` 固定 `batch=32` 配置训练完成：
+A-P2-Plus 已使用固定 `batch=32` 配置训练完成：
 
 | 模型 | 全尺度 mAP50 | 全尺度 mAP50-95 | 小目标 mAP50 | 小目标 mAP50-95 |
 |---|---:|---:|---:|---:|
@@ -187,16 +163,10 @@ AB-Plus 组合 A-P2-Plus 和 B-PKI-Lite，不覆盖旧 AB：
 python scripts/train_obb.py --config experiments/vedai/ab_p2_plus_pki_lite.yaml
 ```
 
-`/home/ws` 固定 `batch=32`、1 号 GPU、RAM cache：
-
-```bash
-python scripts/train_obb.py --config experiments/vedai/ab_p2_plus_pki_lite_homews_batch32.yaml
-```
-
 训练完成后评估：
 
 ```bash
-python scripts/evaluate_obb.py --model runs/obb/vedai_f10_AB_p2_plus_pki_lite/weights/best.pt --data VEDAI-1024-homews.yaml --split test --mode both
+python scripts/evaluate_obb.py --model runs/obb/vedai_f10_AB_p2_plus_pki_lite/weights/best.pt --data VEDAI-1024.yaml --split test --mode both
 ```
 
 基本验收线是四项指标都超过 baseline：`0.7300/0.5661/0.6831/0.5293`。理想目标是同时超过 B 的全尺度 `0.7482/0.5756` 和 A-P2-Plus 的小目标 `0.7054/0.5444`。
@@ -236,16 +206,10 @@ AB-Plus 相对旧 AB 四项指标回升 `+0.0080/+0.0269/+0.0181/+0.0281`，但�
 python scripts/train_obb.py --config experiments/vedai/ab_p2_plus_pki_decoupled.yaml
 ```
 
-`/home/ws` 固定 `batch=32`、1 号 GPU、RAM cache：
-
-```bash
-python scripts/train_obb.py --config experiments/vedai/ab_p2_plus_pki_decoupled_homews_batch32.yaml
-```
-
 训练完成后评估：
 
 ```bash
-python scripts/evaluate_obb.py --model runs/obb/vedai_f10_AB_p2_plus_pki_decoupled/weights/best.pt --data VEDAI-1024-homews.yaml --split test --mode both
+python scripts/evaluate_obb.py --model runs/obb/vedai_f10_AB_p2_plus_pki_decoupled/weights/best.pt --data VEDAI-1024.yaml --split test --mode both
 ```
 
 必须首先超过 baseline 四项 `0.7300/0.5661/0.6831/0.5293`。最终成功标准是超过 B 的全尺度 `0.7482/0.5756` 与 A-P2-Plus 的小目标 `0.7054/0.5444`。
@@ -290,16 +254,10 @@ AB-PKI-Heavy 不使用双路、残差门或阶段式初始化，仍从与其他�
 python scripts/train_obb.py --config experiments/vedai/ab_p2_plus_pki_heavy.yaml
 ```
 
-`/home/ws` 固定 `batch=32`、1 号 GPU、RAM cache：
-
-```bash
-python scripts/train_obb.py --config experiments/vedai/ab_p2_plus_pki_heavy_homews_batch32.yaml
-```
-
 训练完成后评估：
 
 ```bash
-python scripts/evaluate_obb.py --model runs/obb/vedai_f10_AB_p2_plus_pki_heavy/weights/best.pt --data VEDAI-1024-homews.yaml --split test --mode both
+python scripts/evaluate_obb.py --model runs/obb/vedai_f10_AB_p2_plus_pki_heavy/weights/best.pt --data VEDAI-1024.yaml --split test --mode both
 ```
 
 成功标准不变：全尺度超过 B 的 `0.7482/0.5756`，同时小目标超过 A-P2-Plus 的 `0.7054/0.5444`。

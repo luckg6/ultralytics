@@ -6,7 +6,6 @@
 
 - 原始数据：DIOR-R，23,463 张图，20 类。
 - 本地目录：`C:/E/datasets/YOLODIOR-R-official/`。
-- 服务器目录：`/home/ws/datasets/YOLODIOR-R-official/`。
 - 划分：按官方 image order 使用 `00001-05862` train、`05863-11725` val、`11726-23463` test。
 - 原始数量：train/val/test = `5862/5863/11738`。
 - 有效数量：train/val/test = `5800/5833/11690`。第三方 Ultralytics 格式转换中有 140 张图片存在越界标注并被整图忽略，四组实验使用同一过滤规则。
@@ -47,5 +46,4 @@
 ## 目录说明
 
 - 本目录保留训练 YAML 和评估说明。
-- 第四章 `/home/ws` 新增筛选实验统一使用 `device=1`、`batch=16`、`cache=ram`；复现本章第三章论文表格时仍必须按上面的固定 batch 与三 seed 协议。
 - 旧 `experiments/dior/` 的 8:1:1 结果只可作为 alternate split robustness，不可直接横向比较。

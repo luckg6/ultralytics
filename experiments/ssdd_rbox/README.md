@@ -7,7 +7,6 @@
 - 原始数据：`C:/E/datasets/Official-SSDD-OPEN/RBox_SSDD/voc_style/`。
 - 转换脚本：`scripts/convert_ssdd_rbox_to_yolo_obb.py`。
 - 本地 YOLO-OBB 输出：`C:/E/datasets/SSDD-RBox-YOLO/`。
-- `/home/ws` 数据目录：`/home/ws/datasets/SSDD-RBox-YOLO/`。
 - 官方 test 保持不变：文件编号末位为 1 或 9，共 232 张图。
 - 官方 928 张 train 按近岸/离岸场景分层，以 `seed=42` 固定划出 10% val。
 - 最终划分：835 train、93 val、232 test；三者图像级无重叠。
@@ -33,18 +32,11 @@ python scripts/convert_ssdd_rbox_to_yolo_obb.py --overwrite
 
 同一环境内四组必须保持相同 split、batch、imgsz、epochs、seed、数据增强和评估协议。不得从 DIOR-R 或其他 SSDD 实验的 `best.pt` 续训。
 
-## `/home/ws` 训练
+## 筛选协议
 
-服务器统一使用 `batch=32`、`imgsz=640`、`epochs=100`、`seed=42`、`device=1`、`cache=ram`：
+历史筛选使用 `batch=32`、`imgsz=640`、`epochs=100`、`seed=42`、`device=1`、`cache=ram`。
 
-```bash
-python scripts/train_obb.py --config experiments/ssdd_rbox/baseline_homews_batch32.yaml
-python scripts/train_obb.py --config experiments/ssdd_rbox/a_p2_homews_batch32.yaml
-python scripts/train_obb.py --config experiments/ssdd_rbox/b_pki_lite_homews_batch32.yaml
-python scripts/train_obb.py --config experiments/ssdd_rbox/ab_p2_pki_lite_homews_batch32.yaml
-```
-
-本地备用配置为同目录下不带 `_homews_batch32` 后缀的四个 YAML，统一 `batch=4`、`device=0`、`cache=disk`。
+本地配置为同目录下的 baseline、A、B、AB 四个 YAML，统一 `batch=4`、`device=0`、`cache=disk`。
 
 ## seed=3407 复核
 
@@ -65,15 +57,6 @@ python scripts/train_obb.py --config experiments/ssdd_rbox/b_pki_lite_seed3407.y
 python scripts/train_obb.py --config experiments/ssdd_rbox/ab_p2_pki_lite_seed3407.yaml
 ```
 
-`/home/ws` 训练：
-
-```bash
-python scripts/train_obb.py --config experiments/ssdd_rbox/baseline_homews_batch32_seed3407.yaml
-python scripts/train_obb.py --config experiments/ssdd_rbox/a_p2_homews_batch32_seed3407.yaml
-python scripts/train_obb.py --config experiments/ssdd_rbox/b_pki_lite_homews_batch32_seed3407.yaml
-python scripts/train_obb.py --config experiments/ssdd_rbox/ab_p2_pki_lite_homews_batch32_seed3407.yaml
-```
-
 复核成功标准：A、B、AB 相对 baseline 均为正向，且 AB 至少在小目标 mAP50-95 和全尺度 mAP50-95 上不低于 A-P2；若 AB 同时成为全尺度和小目标最优，则 SSDD-RBox 可以作为第二数据集主结果候选。
 
 当前进展：`A+B-PKI-Lite seed=3407` 已完成。相对 seed=42 的 AB，test 全尺度 mAP50-95 从 0.7889 提升到 0.7940，小目标 mAP50-95 从 0.6909 提升到 0.6975。该结果已经超过 seed=42 baseline，但不能与 seed=42 A/B 直接作为最终公平比较；下一步需要补训 seed=3407 的 baseline、A-P2 和 B-PKI-Lite。
@@ -86,12 +69,6 @@ seed=2024 AB 预筛选：
 
 ```bash
 python scripts/train_obb.py --config experiments/ssdd_rbox/ab_p2_pki_lite_seed2024.yaml
-```
-
-`/home/ws` 备用：
-
-```bash
-python scripts/train_obb.py --config experiments/ssdd_rbox/ab_p2_pki_lite_homews_batch32_seed2024.yaml
 ```
 
 当前进展：`A+B-PKI-Lite seed=2024` 已完成。test 全尺度 mAP50-95 为 0.7954，小目标 mAP50-95 为 0.6999，是目前三个 AB seed 中 mAP50-95 最好的版本；它已经高于 seed=42 baseline，但小目标 mAP50-95 仍低于 seed=42 A-P2。若继续 SSDD-RBox，下一步优先补 `baseline seed=2024`，确认 AB 是否对同 seed baseline 形成全尺度和小目标双提升。
@@ -111,16 +88,16 @@ seed=2024 四组现已全部完成：
 
 ## 评估
 
-训练完成后在服务器统一评估官方 test：
+训练完成后统一评估官方 test：
 
 ```bash
-python scripts/evaluate_obb.py --model runs/obb/ssdd_rbox_baseline_yolo11n_obb/weights/best.pt --data SSDD-RBox-homews.yaml --split test --mode both --imgsz 640
-python scripts/evaluate_obb.py --model runs/obb/ssdd_rbox_A_p2/weights/best.pt --data SSDD-RBox-homews.yaml --split test --mode both --imgsz 640
-python scripts/evaluate_obb.py --model runs/obb/ssdd_rbox_B_pki_lite/weights/best.pt --data SSDD-RBox-homews.yaml --split test --mode both --imgsz 640
-python scripts/evaluate_obb.py --model runs/obb/ssdd_rbox_AB_p2_pki_lite/weights/best.pt --data SSDD-RBox-homews.yaml --split test --mode both --imgsz 640
+python scripts/evaluate_obb.py --model runs/obb/ssdd_rbox_baseline_yolo11n_obb/weights/best.pt --data SSDD-RBox.yaml --split test --mode both --imgsz 640
+python scripts/evaluate_obb.py --model runs/obb/ssdd_rbox_A_p2/weights/best.pt --data SSDD-RBox.yaml --split test --mode both --imgsz 640
+python scripts/evaluate_obb.py --model runs/obb/ssdd_rbox_B_pki_lite/weights/best.pt --data SSDD-RBox.yaml --split test --mode both --imgsz 640
+python scripts/evaluate_obb.py --model runs/obb/ssdd_rbox_AB_p2_pki_lite/weights/best.pt --data SSDD-RBox.yaml --split test --mode both --imgsz 640
 ```
 
-若在本机评估，将数据配置替换为 `SSDD-RBox.yaml`。成功目标是 A、B、AB 均高于 baseline，且 AB 最好；实际结论只按统一 test 重评结果报告。
+成功目标是 A、B、AB 均高于 baseline，且 AB 最好；实际结论只按统一 test 重评结果报告。
 
 ## 当前本地 test 结果
 

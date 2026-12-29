@@ -43,11 +43,11 @@ RUNS_FDCONV_FDF = [
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", default="ultralytics/cfg/datasets/DIOR-official-homews.yaml")
+    parser.add_argument("--data", default="ultralytics/cfg/datasets/DIOR-official.yaml")
     parser.add_argument("--split", default="test")
     parser.add_argument("--imgsz", type=int, default=640)
-    parser.add_argument("--device", default="1")
-    parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--device", default="0")
+    parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--project", default="runs/obb/chapter4_multiseed_eval")
     parser.add_argument("--out", default=None)
     parser.add_argument("--combo", choices=("fdconv_fdf",), default="fdconv_fdf")

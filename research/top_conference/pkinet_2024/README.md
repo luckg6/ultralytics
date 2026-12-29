@@ -26,7 +26,6 @@ PKINet 是面向遥感检测的 CVPR 2024 工作，核心动机是用多种大�
 - 第三章已定稿 B：`LPCF`，内部历史名 `B-PKI-Lite`。
   - 模型：`ultralytics/cfg/models/11/remote_obb/yolo11n-obb-b-pki-lite.yaml`
   - 本地配置：`experiments/dior/b_pki_lite.yaml`
-  - 服务器配置：`experiments/dior/b_pki_lite_homews.yaml`
   - 模块：`C3k2PKI` / `PKIContext`
   - 位置：top-down neck 的 P5->P4、P4->P3 融合块
 - 第三章最终组合为 FSPB + LPCF，不再扩展旧 B-LSK 或第三个 C 模块。

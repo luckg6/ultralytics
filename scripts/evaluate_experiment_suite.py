@@ -5,8 +5,8 @@ configs is enough to resolve ``runs/obb/<name>/weights/best.pt``, evaluate
 all objects and small objects, and persist both CSV and Markdown summaries.
 
 Examples:
-    python scripts/evaluate_experiment_suite.py --suite experiments/chapter4/eval_fdconv_screen_homews.yaml
-    python scripts/evaluate_experiment_suite.py --configs experiments/chapter4/lsknet_t_fdconv_dior_official_homews.yaml
+    python scripts/evaluate_experiment_suite.py --suite experiments/chapter4/eval_fdconv_screen.yaml
+    python scripts/evaluate_experiment_suite.py --configs experiments/chapter4/lsknet_t_fdconv_dior_official.yaml
 """
 
 from __future__ import annotations
@@ -200,11 +200,11 @@ def write_md(path: Path, rows: list[dict[str, object]], args: argparse.Namespace
 
 def apply_defaults(args: argparse.Namespace, suite: dict[str, Any]) -> tuple[argparse.Namespace, str]:
     defaults = suite.get("defaults", {})
-    args.data = args.data or defaults.get("data") or "ultralytics/cfg/datasets/DIOR-official-homews.yaml"
+    args.data = args.data or defaults.get("data") or "ultralytics/cfg/datasets/DIOR-official.yaml"
     args.split = args.split or defaults.get("split") or "test"
     args.imgsz = args.imgsz or int(defaults.get("imgsz", 640))
-    args.device = args.device or str(defaults.get("device", "1"))
-    args.workers = args.workers if args.workers is not None else int(defaults.get("workers", 8))
+    args.device = args.device or str(defaults.get("device", "0"))
+    args.workers = args.workers if args.workers is not None else int(defaults.get("workers", 4))
     args.project = args.project or defaults.get("project") or "runs/obb/experiment_suite_eval"
     if args.batch is None and defaults.get("batch") is not None:
         args.batch = int(defaults["batch"])
