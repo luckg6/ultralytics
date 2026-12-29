@@ -25,6 +25,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--data", help="Override dataset YAML path.")
     parser.add_argument("--pretrained", help="Override pretrained weights path.")
     parser.add_argument("--name", help="Override run name.")
+    parser.add_argument("--seed", type=int, help="Override the random seed for a new run.")
     parser.add_argument("--device", help="Override device, e.g. 0 or cpu.")
     parser.add_argument("--batch", type=int, help="Override batch size.")
     parser.add_argument("--cache", help="Override cache mode, e.g. ram, disk, False.")
@@ -165,6 +166,8 @@ def main() -> None:
     data = pick_value(args.data, env_cfg, cfg, "data")
     pretrained = args.pretrained or cfg.get("pretrained")
     name = args.name or cfg.get("name")
+    project = pick_value(None, env_cfg, cfg, "project")
+    seed = int(pick_value(args.seed, env_cfg, cfg, "seed", 42))
     device = pick_value(args.device, env_cfg, cfg, "device", 0)
     batch = pick_value(args.batch, env_cfg, cfg, "batch", 4)
     cache = normalize_cache(pick_value(args.cache, env_cfg, cfg, "cache", "disk"))
@@ -183,6 +186,8 @@ def main() -> None:
         print(f"pretrained: {pretrained}")
         print(f"data:       {data}")
         print(f"name:       {name}")
+        print(f"project:    {project or 'Ultralytics default'}")
+        print(f"seed:       {seed}")
         print(f"epochs:     {cfg.get('epochs', 100)}")
         print(f"batch:      {batch}")
         print(f"imgsz:      {cfg.get('imgsz', 640)}")
@@ -197,7 +202,7 @@ def main() -> None:
 
     import torch
 
-    torch.manual_seed(int(cfg.get("seed", 42)))
+    torch.manual_seed(seed)
 
     from ultralytics import YOLO
 
@@ -208,7 +213,7 @@ def main() -> None:
         epochs=int(cfg.get("epochs", 100)),
         batch=int(batch),
         imgsz=int(cfg.get("imgsz", 640)),
-        seed=int(cfg.get("seed", 42)),
+        seed=seed,
         device=device,
         amp=as_bool(cfg.get("amp", True)),
         deterministic=as_bool(cfg.get("deterministic", True)),
@@ -216,7 +221,7 @@ def main() -> None:
         cache=cache,
         cos_lr=as_bool(cfg.get("cos_lr", True)),
         set_hbs=float(cfg.get("set_hbs", 1.0)),
-        project=cfg.get("project"),
+        project=project,
         name=name,
     )
 

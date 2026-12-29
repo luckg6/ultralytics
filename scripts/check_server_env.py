@@ -123,7 +123,8 @@ def check_torch(require_cuda: bool) -> bool:
 
     print(f"[OK] torch: {torch.__version__}")
     cuda_ok = torch.cuda.is_available()
-    print(f"[{'OK' if cuda_ok else 'ERROR'}] cuda available: {cuda_ok}")
+    status = "OK" if cuda_ok else "ERROR" if require_cuda else "INFO"
+    print(f"[{status}] cuda available: {cuda_ok}")
     if cuda_ok:
         print(f"[INFO] cuda version used by torch: {torch.version.cuda}")
         print(f"[INFO] gpu: {torch.cuda.get_device_name(0)}")

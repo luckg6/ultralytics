@@ -23,6 +23,7 @@ python scripts/train_obb.py --config experiments/dior/a_p2.yaml --env company509
 
 ```text
 local.yaml        # 本机 RTX 4060 Laptop，默认 cache=disk
-autodl.yaml       # AutoDL/Linux 服务器，默认 cache=ram
+autodl.yaml       # 历史 DIOR-R 8:1:1 实验
+autodl_chapter4.yaml  # 第四章 DIOR-R 官方划分，单卡，batch=16，cache=ram
 company5090.yaml  # 公司 RTX 5090 Linux 服务器，默认 cache=ram
 ```

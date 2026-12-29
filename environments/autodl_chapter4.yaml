@@ -1,0 +1,7 @@
+# Single-GPU profile for Chapter 4 on the official DIOR-R split.
+data: ultralytics/cfg/datasets/DIOR-official-autodl.yaml
+project: /root/autodl-tmp/runs/obb
+device: 0
+workers: 8
+batch: 16
+cache: ram
